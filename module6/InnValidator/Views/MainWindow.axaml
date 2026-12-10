@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:InnValidator.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="250"
+        x:Class="InnValidator.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Валидация данных"
+        Width="760" Height="250"
+        MinWidth="680" MinHeight="230"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Margin="24,20" ColumnDefinitions="260,*" RowDefinitions="Auto,Auto,Auto"
+          VerticalAlignment="Center">
+        <Button Grid.Row="0" Grid.Column="0" Margin="0,0,20,12"
+                Height="38" HorizontalAlignment="Stretch"
+                Content="Получить данные"
+                ToolTip.Tip="Загрузить ИНН из эмулятора"
+                Command="{Binding LoadDataCommand}"/>
+
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,12"
+                 Height="38" VerticalContentAlignment="Center"
+                 Text="{Binding Inn}" Watermark="ИНН"
+                 ToolTip.Tip="ИНН можно изменить вручную"/>
+
+        <Button Grid.Row="1" Grid.Column="0" Margin="0,0,20,12"
+                Height="38" HorizontalAlignment="Stretch"
+                Content="Отправить результат теста"
+                ToolTip.Tip="Проверить ИНН и записать результат в TestCase.docx"
+                Command="{Binding SubmitTestCommand}"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,0,12"
+                   VerticalAlignment="Center" FontSize="15"
+                   Text="{Binding ResultMessage}"/>
+
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2"
+                   FontSize="12" Opacity="0.75"
+                   Text="{Binding StatusMessage}"/>
+    </Grid>
+
+</Window>

@@ -1,0 +1,80 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CoffeeShop.ViewModels"
+        xmlns:dg="using:Avalonia.Controls"
+        xmlns:primitives="using:Avalonia.Controls.Primitives"
+        x:Class="CoffeeShop.Views.AdminWindow"
+        x:DataType="vm:AdminUsersViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Кофейня «Темная материя» — Управление пользователями"
+        Width="1080" Height="720" MinWidth="900" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20" RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+            <TextBlock Text="Панель администратора" FontSize="22" FontWeight="SemiBold" Foreground="#4E342E"/>
+            <TextBlock Text="{Binding CurrentUser.DisplayName, StringFormat='Администратор: {0}'}"
+                       FontSize="13" Foreground="#6D4C41"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,330">
+            <primitives:HeaderedContentControl Grid.Column="0" Header="Пользователи системы" Margin="0,0,16,0">
+                <Grid RowDefinitions="*,Auto">
+                    <dg:DataGrid x:Name="UsersDataGrid" Grid.Row="0"
+                                 ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser}"
+                                 AutoGenerateColumns="False" IsReadOnly="True"
+                                 CanUserResizeColumns="True" CanUserSortColumns="True"
+                                 GridLinesVisibility="All" HeadersVisibility="All">
+                        <dg:DataGrid.Columns>
+                            <dg:DataGridTextColumn Header="ID" Binding="{Binding UserId}" Width="60"/>
+                            <dg:DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="140"/>
+                            <dg:DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                            <dg:DataGridTextColumn Header="Роль" Binding="{Binding Role}" Width="140"/>
+                            <dg:DataGridCheckBoxColumn Header="Блок." Binding="{Binding IsBlocked}" Width="60"/>
+                            <dg:DataGridTextColumn Header="Неудачных попыток" Binding="{Binding FailedAttempts}" Width="120"/>
+                        </dg:DataGrid.Columns>
+                    </dg:DataGrid>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
+                        <Button x:Name="RefreshButton" Content="Обновить список"
+                                Command="{Binding RefreshCommand}" TabIndex="5"/>
+                        <Button x:Name="UnblockButton" Content="Снять блокировку"
+                                Command="{Binding UnblockUserCommand}" TabIndex="6"/>
+                    </StackPanel>
+                </Grid>
+            </primitives:HeaderedContentControl>
+
+            <primitives:HeaderedContentControl Grid.Column="1" Header="Добавление и редактирование">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="8" Margin="4">
+                        <TextBlock Text="Логин" FontWeight="SemiBold"/>
+                        <TextBox x:Name="LoginInputField" Text="{Binding LoginInput}" TabIndex="0"
+                                 Watermark="Уникальный логин"/>
+                        <TextBlock Text="ФИО" FontWeight="SemiBold"/>
+                        <TextBox x:Name="FullNameInputField" Text="{Binding FullNameInput}" TabIndex="1"
+                                 Watermark="Имя пользователя"/>
+                        <TextBlock Text="Роль" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="RoleInputField" ItemsSource="{Binding Roles}"
+                                  SelectedItem="{Binding RoleInput}" TabIndex="2" HorizontalAlignment="Stretch"/>
+                        <TextBlock Text="Новый пароль (пусто — не менять)" FontWeight="SemiBold"/>
+                        <TextBox x:Name="PasswordInputField" Text="{Binding NewPasswordInput}" TabIndex="3"
+                                 PasswordChar="●" Watermark="Пароль"/>
+                        <CheckBox x:Name="BlockedCheckBox" Content="Заблокирован"
+                                  IsChecked="{Binding IsBlockedInput}" TabIndex="4"/>
+                        <Button x:Name="AddUserButton" Content="Добавить пользователя"
+                                Command="{Binding AddUserCommand}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" TabIndex="7" Margin="0,12,0,0"/>
+                        <Button x:Name="SaveUserButton" Content="Сохранить изменения"
+                                Command="{Binding SaveChangesCommand}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" TabIndex="8"/>
+                        <Button x:Name="ClearFormButton" Content="Очистить форму"
+                                Command="{Binding ClearFormCommand}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" TabIndex="9"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </primitives:HeaderedContentControl>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="Выберите пользователя в таблице для редактирования или снятия блокировки."
+                   FontSize="12" Foreground="#757575" Margin="0,12,0,0"/>
+    </Grid>
+</Window>

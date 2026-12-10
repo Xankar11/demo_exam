@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CoffeeShop.ViewModels"
+        x:Class="CoffeeShop.Views.MessageDialog"
+        x:DataType="vm:MessageDialogViewModel"
+        Title="{Binding Title}"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="480" MinWidth="380" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="24" ColumnDefinitions="56,*" RowDefinitions="*,Auto">
+        <Border Grid.Row="0" Grid.Column="0" Width="48" Height="48" CornerRadius="24"
+                Background="{Binding IconBackground}" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <TextBlock Text="{Binding IconGlyph}" Foreground="{Binding IconForeground}"
+                       FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap"
+                   FontSize="15" Margin="16,4,0,16" VerticalAlignment="Center"/>
+
+        <Button x:Name="OkButton" Grid.Row="1" Grid.ColumnSpan="2" Content="ОК"
+                Width="104" HorizontalAlignment="Right" HorizontalContentAlignment="Center"
+                IsDefault="True" TabIndex="0" Click="CloseButton_Click"/>
+    </Grid>
+</Window>

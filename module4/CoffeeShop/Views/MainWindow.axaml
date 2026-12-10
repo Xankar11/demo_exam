@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CoffeeShop.ViewModels"
+        xmlns:primitives="using:Avalonia.Controls.Primitives"
+        x:Class="CoffeeShop.Views.MainWindow"
+        x:DataType="vm:LoginViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Кофейня «Темная материя» — Авторизация"
+        Width="900" Height="660" MinWidth="760" MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        KeyboardNavigation.TabNavigation="Cycle">
+
+    <Window.Styles>
+        <Style Selector="Button.puzzleTile">
+            <Setter Property="Width" Value="158"/>
+            <Setter Property="Height" Value="158"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#6D4C41"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="#EFEBE9"/>
+        </Style>
+        <Style Selector="Button.puzzleTile.selected">
+            <Setter Property="BorderBrush" Value="#FF6F00"/>
+            <Setter Property="BorderThickness" Value="4"/>
+        </Style>
+        <Style Selector="TextBox.authField">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+    </Window.Styles>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24" RowDefinitions="Auto,*" ColumnDefinitions="310,*">
+            <StackPanel Grid.ColumnSpan="2" Spacing="4" Margin="0,0,0,8">
+                <TextBlock Text="Кофейня «Темная материя»"
+                           FontSize="24" FontWeight="SemiBold" Foreground="#4E342E"/>
+                <TextBlock Text="Вход в систему. Для доступа соберите изображение и введите учётные данные."
+                           FontSize="13" Foreground="#6D4C41" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <primitives:HeaderedContentControl Grid.Row="1" Grid.Column="0" Header="Учётные данные" Margin="0,16,16,0">
+                <StackPanel Spacing="14" Margin="4">
+                    <TextBlock Text="Логин" FontWeight="SemiBold"/>
+                    <TextBox x:Name="LoginField" Classes="authField" Watermark="Введите логин"
+                             Text="{Binding Login}" TabIndex="0"/>
+                    <TextBlock Text="Пароль" FontWeight="SemiBold"/>
+                    <TextBox x:Name="PasswordField" Classes="authField" Watermark="Введите пароль"
+                             PasswordChar="●" Text="{Binding Password}" TabIndex="1"/>
+                    <Button x:Name="SignInButton" Content="Войти" Command="{Binding SignInCommand}"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            Height="42" FontSize="15" FontWeight="SemiBold"
+                            IsDefault="True" TabIndex="7" Margin="0,12,0,0"/>
+                    <TextBlock Text="После трёх неудачных попыток учётная запись блокируется."
+                               TextWrapping="Wrap" FontSize="12" Foreground="#757575"/>
+                </StackPanel>
+            </primitives:HeaderedContentControl>
+
+            <primitives:HeaderedContentControl Grid.Row="1" Grid.Column="1" Header="Капча — соберите изображение" Margin="16,16,0,0">
+                <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="4">
+                    <TextBlock Grid.Row="0" Text="Нажмите на два фрагмента, чтобы поменять их местами и собрать исходное изображение."
+                               TextWrapping="Wrap" FontSize="13" Margin="0,0,0,10"/>
+
+                    <UniformGrid Grid.Row="1" Rows="2" Columns="2"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button Classes="puzzleTile" Command="{Binding Puzzle.SelectTileCommand}"
+                                CommandParameter="0" TabIndex="2"
+                                Classes.selected="{Binding Puzzle.TopLeft.IsSelected}">
+                            <Image Source="{Binding Puzzle.TopLeft.Image}" Stretch="UniformToFill"/>
+                        </Button>
+                        <Button Classes="puzzleTile" Command="{Binding Puzzle.SelectTileCommand}"
+                                CommandParameter="1" TabIndex="3"
+                                Classes.selected="{Binding Puzzle.TopRight.IsSelected}">
+                            <Image Source="{Binding Puzzle.TopRight.Image}" Stretch="UniformToFill"/>
+                        </Button>
+                        <Button Classes="puzzleTile" Command="{Binding Puzzle.SelectTileCommand}"
+                                CommandParameter="2" TabIndex="4"
+                                Classes.selected="{Binding Puzzle.BottomLeft.IsSelected}">
+                            <Image Source="{Binding Puzzle.BottomLeft.Image}" Stretch="UniformToFill"/>
+                        </Button>
+                        <Button Classes="puzzleTile" Command="{Binding Puzzle.SelectTileCommand}"
+                                CommandParameter="3" TabIndex="5"
+                                Classes.selected="{Binding Puzzle.BottomRight.IsSelected}">
+                            <Image Source="{Binding Puzzle.BottomRight.Image}" Stretch="UniformToFill"/>
+                        </Button>
+                    </UniformGrid>
+
+                    <TextBlock Grid.Row="2" Text="{Binding Puzzle.StatusText}" TextWrapping="Wrap"
+                               Foreground="#1565C0" Margin="0,12,0,0" MinHeight="36"/>
+                    <Button Grid.Row="3" x:Name="ShuffleButton" Content="Перемешать фрагменты"
+                            Command="{Binding Puzzle.ShufflePuzzleCommand}" TabIndex="6"
+                            HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </Grid>
+            </primitives:HeaderedContentControl>
+        </Grid>
+    </ScrollViewer>
+</Window>
